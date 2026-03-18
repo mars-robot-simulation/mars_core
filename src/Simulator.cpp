@@ -384,7 +384,7 @@ namespace mars
                 LOG_INFO("loaded mars_graphics");
                 ControlCenter::loadCenter->loadMesh = control->graphics->getLoadMeshInterface();
                 ControlCenter::loadCenter->loadHeightmap = control->graphics->getLoadHeightmapInterface();
-                control->graphics->initializeOSG(nullptr);
+                //control->graphics->initializeOSG(nullptr);
             }
         }
 
