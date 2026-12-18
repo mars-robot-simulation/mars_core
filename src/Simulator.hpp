@@ -38,8 +38,8 @@
 #include <mars_utils/Vector.h>
 
 // for graphical debugging
-#include <osg_lines/Lines.hpp>
-#include <osg_lines/LinesFactory.hpp>
+#include <vsg_lines/Lines.hpp>
+#include <vsg_lines/LinesFactory.hpp>
 
 #include <iostream>
 #include <memory>
@@ -427,9 +427,9 @@ namespace mars
             std::map<std::string, std::shared_ptr<interfaces::JointInterface>> jointMap;
 
             // for graphical debuggin
-            std::unique_ptr<osg_lines::Lines> contactLines;
+            std::unique_ptr<vsg_lines::Lines> contactLines;
             utils::Mutex contactLinesDataMutex;
-            std::list<osg_lines::Vector> contactLinesData;
+            std::list<vsg_lines::Vector> contactLinesData;
 
             // configuration
             void initCfgParams(void);

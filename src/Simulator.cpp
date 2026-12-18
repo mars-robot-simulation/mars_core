@@ -443,9 +443,9 @@ namespace mars
                 if(control->graphics)
                 {
                     control->graphics->addGraphicsUpdateInterface(this);
-                    contactLines = std::unique_ptr<osg_lines::Lines>{osg_lines::LinesFactory().createLines()};
+                    contactLines = std::unique_ptr<vsg_lines::Lines>{vsg_lines::LinesFactory().createLines()};
                     contactLines->setLineWidth(3.0);
-                    const auto color_transparent_red = osg_lines::Color{1.0, .0, .0, .5};
+                    const auto color_transparent_red = vsg_lines::Color{1.0, .0, .0, .5};
                     contactLines->setColor(color_transparent_red);
                     contactLines->drawStrip(false);
                 }
@@ -488,7 +488,7 @@ namespace mars
             {
                 if(cfgDrawContact.bValue)
                 {
-                    control->graphics->addOSGNode(contactLines->getOSGNode());
+                    control->graphics->addOSGNode(contactLines->getVSGNode());
                 }
             }
         }
@@ -698,10 +698,10 @@ namespace mars
             contactLinesData.clear();
             for(const auto& contact: collisionManager->getContactVector())
             {
-                const auto p = osg_lines::Vector{   contact.pos.x(),
+                const auto p = vsg_lines::Vector{   contact.pos.x(),
                                                     contact.pos.y(),
                                                     contact.pos.z()};
-                const auto n = osg_lines::Vector{   contact.pos.x()+contact.normal.x(),
+                const auto n = vsg_lines::Vector{   contact.pos.x()+contact.normal.x(),
                                                     contact.pos.y()+contact.normal.y(),
                                                     contact.pos.z()+contact.normal.z()};
                 contactLinesData.push_back(p);
@@ -2499,11 +2499,11 @@ namespace mars
                         cfgDrawContact.bValue = _property.bValue;
                         if(_property.bValue)
                         {
-                            control->graphics->addOSGNode(contactLines->getOSGNode());
+                            control->graphics->addGraphicsNode(contactLines->getVSGNode(), 1);
                         }
                         else
                         {
-                            control->graphics->removeOSGNode(contactLines->getOSGNode());
+                            control->graphics->removeGraphicsNode(contactLines->getVSGNode());
                         }
                         contactLinesDataMutex.unlock();
                     }

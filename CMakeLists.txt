@@ -36,7 +36,7 @@ pkg_check_modules(PKGCONFIG REQUIRED
           mars_interfaces
           mars_utils
           configmaps
-          osg_lines
+          vsg_lines
           envire_core
           envire_smurf_loader
           envire_types
